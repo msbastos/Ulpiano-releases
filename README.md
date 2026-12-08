@@ -2,7 +2,7 @@
 
 Instalador do **Ulpiano**, que prepara o dossiê de decisão a partir do PDF dos autos (PJe) e o leva ao Claude para a minuta. Desenvolvido e mantido pelo Juiz do Trabalho Maurício Schmidt Bastos (TRT4).
 
-**Baixar:** [Ulpiano-Setup.exe](https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe) (uns 140 MB; sempre a versão mais recente). Para conferir o arquivo, compare o SHA-256 com o `SHA256SUMS.txt` da [página da release](https://github.com/msbastos/Ulpiano-releases/releases/latest).
+**Baixar:** [Ulpiano-Setup.exe](https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe) (uns 110 MB; sempre a versão mais recente). Para conferir o arquivo, compare o SHA-256 com o `SHA256SUMS.txt` da [página da release](https://github.com/msbastos/Ulpiano-releases/releases/latest).
 
 > ### 📘 [Guia de instalação passo a passo](https://claude.ai/artifact/4ScbNbCirbCRVwpPSQQDcm)
 > Abra o guia ao lado do instalador: ele mostra cada tela, com caixas para marcar o que já foi feito.
@@ -27,6 +27,10 @@ que ela diz.
   **conta na Mistral** com pagamento por uso e a coleta de dados desligada.
   O Ulpiano explica como, na hora certa.
 - Internet só para baixar o instalador e, se você quiser, o Claude Code.
+- **Opcional (busca automática no PJe):** **Google Chrome** instalado com a
+  extensão **Claude in Chrome** (o Microsoft Edge não tem suporte oficial à
+  extensão). Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os
+  PDFs do PJe manualmente e os coloca na pasta de processos.
 - **Opcional:** uma chave da **TypeSafe**, só se você quiser ligar o
   classificador auxiliar (Jev), que vem desligado. Ele se liga depois, em
   **Configurações**, com uma ciência própria; não faz parte da instalação.
@@ -37,7 +41,7 @@ instalador já traz tudo o que o Ulpiano usa.
 ## 2. Baixar
 
 O link que você recebeu abre a página do instalador. Clique em
-**`Ulpiano-Setup.exe`** (uns 140 MB). O navegador pode avisar que "este
+**`Ulpiano-Setup.exe`** (uns 110 MB). O navegador pode avisar que "este
 arquivo não é baixado com frequência": escolha **manter** o arquivo.
 
 ## 3. Abrir o instalador
@@ -62,13 +66,16 @@ depois, em **Executar assim mesmo**.
    leitura pela Mistral, as imagens das páginas digitalizadas) e o que a sua
    assinatura precisa garantir. Marque **Li e estou ciente** e avance. Sem a
    marca, o instalador não segue.
-4. **Claude Code.** O Claude Code, da Anthropic, é o ajudante que escreve as
-   minutas sozinho, com a sua assinatura paga do Claude. A caixa **"Baixar e
-   instalar o Claude Code agora"** já vem marcada (leva uns 2 minutos e
-   precisa de internet). Desmarque se não quiser agora ou se estiver sem
-   internet; sem ele, você copia um pedido curto e cola no aplicativo Claude,
-   o fluxo de sempre. Esta é a única coisa que o instalador baixa da
-   internet. Se o Claude Code já estiver instalado, esta tela não aparece.
+4. **Claude Code.** O Claude Code, da Anthropic, é uma ferramenta de linha de
+   comando (sem janela própria) usada pelo Ulpiano para pedir e receber as
+   minutas automaticamente com a sua assinatura paga do Claude. Ele **não** é o
+   aplicativo visual Claude — se quiser usar o aplicativo Claude (chat),
+   instale-o à parte pela Microsoft Store ou em `claude.ai/download`. A caixa
+   **"Baixar e instalar o Claude Code (linha de comando) agora"** já vem
+   marcada (leva cerca de 2 minutos e precisa de internet). Desmarque se não
+   quiser agora ou se estiver sem internet. Esta é a única etapa em que o
+   instalador acessa a internet. Se o Claude Code já estiver instalado, esta
+   tela não aparece.
 5. **Atalhos.** **Criar um atalho na Área de Trabalho** (opcional).
 6. **Pronto para instalar.** Um resumo das suas escolhas. Clique em
    **Instalar**.
@@ -94,8 +101,19 @@ Ao abrir, o Ulpiano aparece no navegador, numa janela só dele, e conduz os
    **Continuar**.
 4. **Leitura dos autos** — a chave da Mistral, testada e guardada com
    segurança no Gerenciador de Credenciais do Windows.
-5. **Claude** — as cinco skills que você envia à sua conta do Claude e, se
-   não o instalou antes, o botão **Instalar o Claude Code**.
+5. **Claude** — primeiro o Claude Code: se não o instalou antes, use o botão
+   **Instalar o Claude Code** e entre com a sua assinatura. Depois, as cinco
+   skills que você envia à sua conta do Claude. O envio é guiado: pelo
+   Claude Code, a tela mostra a conta da sua assinatura do Claude e já escolhe o
+   perfil do navegador (Chrome ou Edge) com essa conta — se você usa um perfil
+   do trabalho e outro pessoal, confira ou troque; a escolha fica lembrada.
+   **Abrir a página de Plugins do Claude** abre, nesse perfil, a página
+   de Plugins já filtrada nas skills. Em cada skill, **Mostrar o arquivo** abre o Explorador com o
+   arquivo `.skill` já selecionado: na página, use o botão de adicionar,
+   arraste o arquivo para a janela que abrir, confirme a substituição se
+   a skill já existir e, de volta ao Ulpiano, escolha **Já enviei
+   esta versão** naquela skill (a outra opção é **Não enviei esta versão**).
+   Essas escolhas e o perfil ficam gravados na hora, sem o Salvar.
 6. **Entendimentos** — como você quer as minutas: agora ou depois.
 7. **Tudo pronto** — o ciclo de cada processo, em seis passos.
 
@@ -119,13 +137,15 @@ continuar depois, abrindo o Ulpiano pelo atalho ou pelo menu Iniciar.
 ## 7. Atualizar
 
 Quando houver versão nova, uma faixa no alto do Ulpiano avisa e traz o link.
-Baixe o novo `Ulpiano-Setup.exe` e rode-o **com o Ulpiano fechado**. As suas
-configurações e os seus Entendimentos ficam.
+Baixe o novo `Ulpiano-Setup.exe` e rode-o **com o Ulpiano fechado**: no menu
+do Ulpiano, use **Sair e encerrar o Ulpiano**. Se ele ainda estiver aberto, o
+instalador avisa e espera você fechá-lo. As suas configurações e os seus
+Entendimentos ficam.
 
-As notas de cada versão dizem se as **skills** mudaram. Se mudaram, envie de
-novo à sua conta do Claude os arquivos `.skill` indicados, como no passo
-**Claude** dos Primeiros passos; sem isso, as minutas seguem com a skill
-antiga. Se o aviso de proteção dos dados mudar, o Ulpiano pede a ciência de
+Se a versão nova mudou alguma **skill** que você já enviou, uma faixa no
+alto do Ulpiano diz qual e traz o botão **Atualizar as skills**: ele leva a
+**Configurações › Claude**, onde o reenvio é guiado como no passo **Claude**
+dos Primeiros passos. Sem o reenvio, as minutas seguem com a skill antiga. Se o aviso de proteção dos dados mudar, o Ulpiano pede a ciência de
 novo ao abrir.
 
 ## 8. Desinstalar
