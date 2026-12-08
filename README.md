@@ -2,10 +2,10 @@
 
 Instalador do **Ulpiano**, que prepara o dossiê de decisão a partir do PDF dos autos (PJe) e o leva ao Claude para a minuta. Desenvolvido e mantido pelo Juiz do Trabalho Maurício Schmidt Bastos (TRT4).
 
-**Baixar:** [Ulpiano-Setup.exe](https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe) (uns 110 MB; sempre a versão mais recente). Para conferir o arquivo, compare o SHA-256 com o `SHA256SUMS.txt` da [página da release](https://github.com/msbastos/Ulpiano-releases/releases/latest).
+**Baixar:** [Ulpiano-Setup.exe](https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe) (cerca de 105 MB; sempre a versão mais recente). Para conferir o arquivo, compare o SHA-256 com o `SHA256SUMS.txt` da [página da release](https://github.com/msbastos/Ulpiano-releases/releases/latest).
 
-> ### 📘 [Guia de instalação passo a passo](https://claude.ai/artifact/4ScbNbCirbCRVwpPSQQDcm)
-> Abra o guia ao lado do instalador: ele mostra cada tela, com caixas para marcar o que já foi feito.
+> ### 📘 [Guia de instalação passo a passo](https://msbastos.github.io/Ulpiano-releases/)
+> Abra o guia interativo ao lado do instalador: ele mostra cada tela, com caixas para marcar o que já foi feito.
 
 Este repositório só distribui as versões liberadas. O desenvolvimento acontece em outro lugar. O programa é software livre (AGPL-3.0); o código-fonte Python segue dentro do próprio instalador, na pasta de instalação, junto do `LICENSE` e dos créditos.
 
@@ -27,10 +27,11 @@ que ela diz.
   **conta na Mistral** com pagamento por uso e a coleta de dados desligada.
   O Ulpiano explica como, na hora certa.
 - Internet só para baixar o instalador e, se você quiser, o Claude Code.
-- **Opcional (busca automática no PJe):** **Google Chrome** instalado com a
-  extensão **Claude in Chrome** (o Microsoft Edge não tem suporte oficial à
-  extensão). Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os
-  PDFs do PJe manualmente e os coloca na pasta de processos.
+- **Opcional (busca automática no PJe):** **[Google Chrome](https://www.google.com/chrome/)**
+  instalado com a extensão **[Claude in Chrome](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)**
+  (o Microsoft Edge não tem suporte oficial à extensão). Sem o Chrome, o Ulpiano
+  funciona normalmente — você só baixa os PDFs do PJe manualmente e os coloca na
+  pasta de processos.
 - **Opcional:** uma chave da **TypeSafe**, só se você quiser ligar o
   classificador auxiliar (Jev), que vem desligado. Ele se liga depois, em
   **Configurações**, com uma ciência própria; não faz parte da instalação.

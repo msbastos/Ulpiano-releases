@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia de instalação do Ulpiano</title>
+  <meta name="description" content="Passo a passo interativo para instalar e configurar o Ulpiano no Windows, sem precisar de administrador.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --bg: #f2f3f6;
+      --card: #ffffff;
+      --border: #d9dce4;
+      --text: #18213a;
+      --muted: #545d70;
+      --navy: #14233d;
+      --navy-hover: #1d3256;
+      --navy-text: #f4f1ea;
+      --gold: #a17c32;
+      --gold-soft: #f3ead7;
+      --gold-text: #7a5c1e;
+      --done: #2f6b4f;
+      --done-soft: #e6f2ec;
+      --note-bg: #fff4dc;
+      --note-border: #e2c27a;
+      --code-bg: #eef0f5;
+      --shadow: 0 1px 3px rgba(20, 35, 61, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1626;
+        --card: #18223a;
+        --border: #2a3654;
+        --text: #edf1f8;
+        --muted: #a4b0c6;
+        --navy: #22365e;
+        --navy-hover: #2d4678;
+        --navy-text: #f4f1ea;
+        --gold: #d9b46a;
+        --gold-soft: rgba(217, 180, 106, 0.16);
+        --gold-text: #e6c989;
+        --done: #58b98c;
+        --done-soft: rgba(88, 185, 140, 0.14);
+        --note-bg: rgba(217, 180, 106, 0.12);
+        --note-border: #8c7036;
+        --code-bg: #111a2e;
+        --shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 28px 0 18px;
+    }
+
+    .emblema {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(20, 35, 61, 0.18);
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.15rem);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Barra de progresso fixa */
+    .progress-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 12px 0 14px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .progress-bar.stuck {
+      border-bottom-color: var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .progress-count {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .progress-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--gold);
+      transition: width 0.28s ease;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.85rem;
+    }
+
+    .btn-choice.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-text);
+    }
+
+    /* Caixa de meia tela */
+    .tip-box {
+      background: var(--navy);
+      color: var(--navy-text);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0 28px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-box strong {
+      color: #e4c47d;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 0 2px;
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.85em;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid rgba(244, 241, 234, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--navy-text);
+    }
+
+    /* Seções */
+    section {
+      margin-top: 30px;
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Cartões de passo */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+      scroll-margin-top: 96px;
+    }
+
+    .step.current {
+      border: 2px solid var(--gold);
+      padding: 13px 15px;
+      box-shadow: 0 3px 12px rgba(161, 124, 50, 0.14);
+    }
+
+    .step.done {
+      opacity: 0.62;
+      border-color: var(--border);
+    }
+
+    .step.done .step-title-text {
+      text-decoration: line-through;
+      text-decoration-color: var(--done);
+    }
+
+    .step input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .step input[type="checkbox"]:checked {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .step input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2.3px 2.3px 0;
+      transform: rotate(45deg);
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .step-label {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .badge-now {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .step.current .badge-now {
+      display: inline-block;
+    }
+
+    .badge-opt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+
+    .step-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .step-desc + .step-desc {
+      margin-top: 8px;
+    }
+
+    .step-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .step-list li {
+      margin-bottom: 5px;
+    }
+
+    .ui {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.93em;
+    }
+
+    code {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.87em;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Caixa de URL / download */
+    .url-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .url-text {
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .url-box .inline-actions {
+      margin-top: 0;
+    }
+
+    /* Branch interativo na Tela 4 */
+    .branch-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+    }
+
+    .branch-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .branch-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .branch-answer[hidden] {
+      display: none;
+    }
+
+    /* Nota amarela */
+    .note {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Banner de conclusão */
+    .finish {
+      display: none;
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      color: var(--text);
+    }
+
+    .finish.visible {
+      display: block;
+    }
+
+    .finish h3 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 1.3rem;
+      color: var(--done);
+    }
+
+    .finish p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Seção de ajuda */
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .help-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .help-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .help-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--gold-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      .progress-bar, .tip-box, .btn { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .step, .help-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="emblema.png" alt="Emblema do Ulpiano" class="emblema" width="68" height="68">
+      <div>
+        <h1>Guia de instalação do Ulpiano</h1>
+        <p class="subtitle">Marque cada passo ao concluí-lo. O destaque dourado mostra onde você está.</p>
+      </div>
+    </header>
+
+    <div class="progress-bar" id="progressBar" role="region" aria-label="Progresso">
+      <div class="progress-top">
+        <span class="progress-count" id="progressCount">0 de 24 passos</span>
+        <div class="progress-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnNext">Ir para o próximo passo</button>
+          <button type="button" class="btn btn-sm" id="btnReset">Recomeçar</button>
+        </div>
+      </div>
+      <div class="track" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Para usar em meia tela:</strong> com este guia aberto, tecle <kbd>Windows</kbd> + <kbd>←</kbd>. Ele ocupa a metade esquerda e o Windows oferece a outra metade para o instalador.
+    </div>
+
+    <!-- ETAPA 1 -->
+    <section aria-labelledby="etapa-1">
+      <div class="kicker">Etapa 1</div>
+      <h2 id="etapa-1">Antes de começar</h2>
+      <p class="lead">Confira se você tem tudo. Não precisa de administrador nem de instalar mais nada para o uso padrão.</p>
+
+      <div class="steps">
+        <article class="step" data-step="1">
+          <input type="checkbox" id="s1">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s1" class="step-label"><span class="step-title-text">Windows 10 ou 11, de 64 bits</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">No Windows 10, a versão 1809 ou mais nova. Qualquer computador dos últimos anos.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="2">
+          <input type="checkbox" id="s2">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s2" class="step-label"><span class="step-title-text">Assinatura paga do Claude</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Pro, Max, Team ou Enterprise, com o uso dos seus dados em treinamento desligado.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="3">
+          <input type="checkbox" id="s3">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s3" class="step-label"><span class="step-title-text">Conta na Mistral</span></label>
+              <span class="badge-opt">opcional</span>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Pagamento por uso e coleta de dados desligada. Agiliza a leitura das páginas digitalizadas dos autos; sem ela, essa leitura é feita no computador, mais devagar. Veja o passo 4 dos Primeiros passos.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="4">
+          <input type="checkbox" id="s4">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s4" class="step-label"><span class="step-title-text">Google Chrome e extensão Claude in Chrome</span></label>
+              <span class="badge-opt">só para busca automática no PJe</span>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Necessário apenas se você quiser usar o botão <span class="ui">Buscar no PJe</span>. O Microsoft Edge <strong>não</strong> tem suporte oficial à extensão da Anthropic. Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os PDFs do PJe manualmente e os coloca na pasta de processos.</p>
+            <div class="inline-actions">
+              <a class="btn btn-sm" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Baixar o Google Chrome</a>
+              <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">Extensão Claude in Chrome</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>Opcional, depois da instalação:</strong> uma chave da <strong>TypeSafe</strong>, só se você quiser ligar o classificador auxiliar (Jev), que vem desligado. Ele se liga em <span class="ui">Configurações</span>, com uma ciência própria, e não faz parte da instalação.
+      </div>
+    </section>
+
+    <!-- ETAPA 2 -->
+    <section aria-labelledby="etapa-2">
+      <div class="kicker">Etapa 2</div>
+      <h2 id="etapa-2">Baixar</h2>
+
+      <div class="steps">
+        <article class="step" data-step="5">
+          <input type="checkbox" id="s5">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s5" class="step-label"><span class="step-title-text">Baixe o instalador</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Clique em <span class="ui">Baixar agora</span> abaixo. O download do <code>Ulpiano-Setup.exe</code> (cerca de 105 MB) começa automaticamente.</p>
+            <div class="url-box">
+              <span class="url-text" id="setupUrl">https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe</span>
+              <div class="inline-actions">
+                <a class="btn btn-primary btn-sm" href="https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe">Baixar agora</a>
+                <button type="button" class="btn btn-sm" data-copy="https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe">Copiar link</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="6">
+          <input type="checkbox" id="s6">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s6" class="step-label"><span class="step-title-text">Se o navegador avisar, mantenha o arquivo</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Diante de “este arquivo não é baixado com frequência”, escolha <span class="ui">Manter</span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 3 -->
+    <section aria-labelledby="etapa-3">
+      <div class="kicker">Etapa 3</div>
+      <h2 id="etapa-3">O instalador, tela por tela</h2>
+      <p class="lead">Dê um duplo clique no arquivo <code>Ulpiano-Setup.exe</code> baixado.</p>
+
+      <div class="steps">
+        <article class="step" data-step="7">
+          <input type="checkbox" id="s7">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s7" class="step-label"><span class="step-title-text">“O Windows protegeu o computador”</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Se aparecer, não é defeito: o instalador ainda não tem assinatura de editor. Clique em <span class="ui">Mais informações</span> e depois em <span class="ui">Executar assim mesmo</span>.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="8">
+          <input type="checkbox" id="s8">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s8" class="step-label"><span class="step-title-text">Tela 1 · Boas-vindas</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Clique em <span class="ui">Avançar</span>.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="9">
+          <input type="checkbox" id="s9">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s9" class="step-label"><span class="step-title-text">Tela 2 · Licença</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">O resumo da licença (AGPL-3.0). Aceite para continuar.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="10">
+          <input type="checkbox" id="s10">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s10" class="step-label"><span class="step-title-text">Tela 3 · Aviso de proteção dos dados</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Leia com atenção: diz o que sai do computador e o que a sua assinatura precisa garantir. Marque <span class="ui">Li e estou ciente</span> e avance.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="11">
+          <input type="checkbox" id="s11">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s11" class="step-label"><span class="step-title-text">Tela 4 · Claude Code</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Depois do aviso dos dados, aparece a tela do <strong>Claude Code</strong> — ou, se ele já estiver instalado neste computador, o instalador pula direto para <span class="ui">Atalhos</span>.</p>
+            <div class="branch-box">
+              <p class="branch-q">Qual tela apareceu?</p>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-sm btn-choice" data-branch="claude">Claude Code</button>
+                <button type="button" class="btn btn-sm btn-choice" data-branch="atalhos">Atalhos</button>
+              </div>
+              <div class="branch-answer" id="branch-claude" hidden>
+                O <strong>Claude Code</strong> é uma ferramenta de linha de comando da Anthropic (não tem janela própria): com ela, o Ulpiano pede e recebe as minutas automaticamente usando sua assinatura paga. Ele <strong>não</strong> é o aplicativo visual <strong>Claude</strong> (se quiser usar o aplicativo de chat, instale-o à parte pela Microsoft Store ou em <code>claude.ai/download</code>). Deixe a caixa marcada se quiser instalar agora (~2 min; precisa de internet) e clique em <span class="ui">Avançar</span>.
+              </div>
+              <div class="branch-answer" id="branch-atalhos" hidden>
+                Ótimo: o Claude Code já está instalado neste computador, por isso o instalador pulou a Tela 4 automaticamente. Marque este passo como feito e siga para a <strong>Tela 5 · Atalhos</strong>.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="12">
+          <input type="checkbox" id="s12">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s12" class="step-label"><span class="step-title-text">Tela 5 · Atalhos</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Se quiser, marque <span class="ui">Criar um atalho na Área de Trabalho</span>.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="13">
+          <input type="checkbox" id="s13">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s13" class="step-label"><span class="step-title-text">Tela 6 · Pronto para instalar</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Confira o resumo e clique em <span class="ui">Instalar</span>.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="14">
+          <input type="checkbox" id="s14">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s14" class="step-label"><span class="step-title-text">Tela 7 · Instalando</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Aguarde um minuto ou pouco mais (se você manteve o Claude Code marcado, a tela mostra o download dele ao final).</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="15">
+          <input type="checkbox" id="s15">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s15" class="step-label"><span class="step-title-text">Tela 8 · Final</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Deixe marcada <span class="ui">Abrir o Ulpiano agora</span> e clique em <span class="ui">Concluir</span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ETAPA 4 -->
+    <section aria-labelledby="etapa-4">
+      <div class="kicker">Etapa 4</div>
+      <h2 id="etapa-4">Primeiros passos no Ulpiano</h2>
+      <p class="lead">O Ulpiano abre numa <strong>janela própria</strong> no Windows (com o brasão na barra de tarefas e sem barra lateral do navegador; se o WebView2 não estiver disponível, abre em janela isolada do Edge). Leva uns 10 minutos, e cada passo fica guardado ao avançar: dá para parar e voltar depois pelo atalho ou pelo menu Iniciar.</p>
+
+      <div class="steps">
+        <article class="step" data-step="16">
+          <input type="checkbox" id="s16">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s16" class="step-label"><span class="step-title-text">1 · Gabinete</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Informe o nome e a região. Eles dão título aos seus Entendimentos.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="17">
+          <input type="checkbox" id="s17">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s17" class="step-label"><span class="step-title-text">2 · Pastas</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Com os campos em branco, a tela sugere as pastas <code>Processos_Novos</code>, <code>Acervo</code> e <code>Claude</code>. <span class="ui">Usar estas pastas</span> cria e preenche; só o <span class="ui">Continuar</span> grava.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="18">
+          <input type="checkbox" id="s18">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s18" class="step-label"><span class="step-title-text">3 · Ciência</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Já foi dada no instalador: a tela mostra <span class="ui">Ciência registrada</span>. Clique em <span class="ui">Continuar</span>.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="19">
+          <input type="checkbox" id="s19">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s19" class="step-label"><span class="step-title-text">4 · Leitura dos autos: chave da Mistral</span></label>
+              <span class="badge-opt">opcional</span>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Em <code>console.mistral.ai</code>, menu <span class="ui">API Keys</span>, crie uma chave e copie-a. Cole no Ulpiano: ele testa a chave e a guarda no Gerenciador de Credenciais do Windows.</p>
+            <p class="step-desc">A chave é opcional. Sem ela, as páginas digitalizadas (fotografias ou imagens escaneadas de textos) são lidas neste computador, mais devagar. Custo aproximado com a Mistral: US$ 4 por 1.000 páginas, só das digitalizadas. A mesma página nunca é cobrada duas vezes.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="20">
+          <input type="checkbox" id="s20">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s20" class="step-label"><span class="step-title-text">5 · Claude Code</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Se não instalou o Claude Code antes, use o botão <span class="ui">Instalar o Claude Code</span> e entre com a sua assinatura quando ele pedir. Ele é o motor de linha de comando (diferente do aplicativo visual Claude) e é opcional — mas é por ele que o Ulpiano sabe a conta da sua assinatura e sugere o perfil do navegador no passo seguinte. Sem ele, o Ulpiano funciona: você copia o pedido e cola no aplicativo ou site do Claude.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="21">
+          <input type="checkbox" id="s21">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s21" class="step-label"><span class="step-title-text">5 · Claude: a conta e o perfil do navegador</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">A tela mostra a conta da sua assinatura do Claude e já escolhe, em <span class="ui">Abrir no perfil do navegador</span>, o perfil do Chrome ou do Edge com essa conta. Se você usa um perfil do trabalho e outro pessoal, confira ou troque: a escolha fica lembrada.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="22">
+          <input type="checkbox" id="s22">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s22" class="step-label"><span class="step-title-text">5 · Claude: enviar as cinco skills</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Clique em <span class="ui">Abrir a página de Plugins do Claude</span>: a sua lista de skills já filtrada abre no navegador. Depois, para cada skill:</p>
+            <ol class="step-list">
+              <li>No Ulpiano, clique em <span class="ui">Mostrar o arquivo</span>: o Explorador abre com o arquivo <code>.skill</code> já selecionado.</li>
+              <li>Na página do Claude, clique no botão de adicionar e arraste o arquivo para a janela que abrir.</li>
+              <li>Quando o Claude perguntar, confirme o envio com substituição: a versão antiga dá lugar à nova.</li>
+              <li>No Ulpiano, escolha <span class="ui">Já enviei esta versão</span> naquela skill (a outra opção, ao lado, é <span class="ui">Não enviei esta versão</span>). Um aviso confirma a gravação, e o selo passa a <span class="ui">em dia</span>.</li>
+            </ol>
+            <p class="step-desc">Essas opções e o perfil do navegador ficam gravados na hora: o botão <span class="ui">Salvar</span> da seção é só da Forma de uso e pode continuar apagado. Se a página não aceitar o arquivo no aplicativo Claude, use o site <code>claude.ai</code> no navegador, que costuma funcionar.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="23">
+          <input type="checkbox" id="s23">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s23" class="step-label"><span class="step-title-text">6 · Entendimentos</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Diga como você quer as minutas, agora ou depois.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="24">
+          <input type="checkbox" id="s24">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="s24" class="step-label"><span class="step-title-text">7 · Tudo pronto</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">A tela mostra o ciclo de cada processo, em seis passos.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="finish" id="finishBanner" role="status">
+        <h3>Tudo pronto!</h3>
+        <p>Você concluiu todos os passos da instalação. Daqui em diante, basta abrir o Ulpiano pelo atalho ou pelo menu Iniciar.</p>
+      </div>
+    </section>
+
+    <!-- SE PRECISAR -->
+    <section aria-labelledby="se-precisar">
+      <div class="kicker">Se precisar</div>
+      <h2 id="se-precisar">Se algo der errado</h2>
+
+      <div class="help-list">
+        <div class="help-card">
+          <h3>Apareceu “Ulpiano - nota para a TI.txt” na Área de Trabalho</h3>
+          <p>A rede barrou o programa (regra de segurança, não defeito). Envie o arquivo à equipe de TI; ele diz exatamente o que liberar. Depois, abra o Ulpiano pelo atalho.</p>
+        </div>
+
+        <div class="help-card">
+          <h3>“O Claude Code não pôde ser instalado agora.”</h3>
+          <p>O Ulpiano funciona sem ele. Tente de novo em <span class="ui">Primeiros passos › Claude › Instalar o Claude Code</span> (ou depois em <span class="ui">Configurações › Claude</span>).</p>
+        </div>
+
+        <div class="help-card">
+          <h3>A busca automática no PJe avisa que o Google Chrome não está instalado</h3>
+          <p>A busca automática no PJe exige o <strong>Google Chrome</strong> com a extensão <strong>Claude in Chrome</strong> — o Microsoft Edge não tem suporte oficial à extensão. Você pode instalá-los pelos botões em <span class="ui">Configurações › PJe</span> (ou na Etapa 1 deste guia). Sem o Chrome, o Ulpiano continua funcionando normalmente: basta baixar os PDFs do PJe manualmente e colocá-los na pasta de entrada.</p>
+        </div>
+
+        <div class="help-card">
+          <h3>Precisa de ajuda</h3>
+          <p>Na página <span class="ui">Sobre</span> do Ulpiano, clique em <span class="ui">Gerar pacote de diagnóstico</span> (o botão aparece depois dos Primeiros passos). O <code>.zip</code> sai sem chaves, números de processo ou seu nome de usuário. Envie-o por e-mail ao suporte.</p>
+        </div>
+
+        <div class="help-card">
+          <h3>Saiu uma versão nova</h3>
+          <p>Uma faixa no alto do Ulpiano avisa e traz o link. Baixe o novo <code>Ulpiano-Setup.exe</code> e rode-o com o Ulpiano fechado (no menu do Ulpiano, <span class="ui">Fechar › Sair e encerrar o Ulpiano</span>; se ele ainda estiver aberto, o instalador avisa e espera). Se a versão nova mudar alguma skill que você já enviou, uma faixa no alto do Ulpiano mostra qual e traz o botão <span class="ui">Atualizar as skills</span>, que leva ao mesmo envio guiado do passo 5. Se o aviso de proteção dos dados mudar, o Ulpiano pede a ciência de novo ao abrir.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <span>Suporte · <strong>msbastos@trt4.jus.br</strong></span>
+        <button type="button" class="btn btn-sm" data-copy="msbastos@trt4.jus.br">Copiar e-mail</button>
+      </div>
+      <div class="footer-row">
+        <span>Versões e instalador: <a href="https://github.com/msbastos/Ulpiano-releases" target="_blank" rel="noopener noreferrer">github.com/msbastos/Ulpiano-releases</a></span>
+        <span>Guia atualizado · Ulpiano 0.39.7+</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "ulpiano_guia_instalacao_v2";
+      var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+      var total = steps.length;
+      var countEl = document.getElementById("progressCount");
+      var fillEl = document.getElementById("progressFill");
+      var finishEl = document.getElementById("finishBanner");
+      var barEl = document.getElementById("progressBar");
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { done: {}, branch: null };
+        } catch (e) {
+          return { done: {}, branch: null };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* modo privado ou armazenamento indisponível */ }
+      }
+
+      var state = loadState();
+      if (!state || typeof state !== "object") { state = { done: {}, branch: null }; }
+      if (!state.done || typeof state.done !== "object") { state.done = {}; }
+
+      function render() {
+        var doneCount = 0;
+        var currentFound = false;
+
+        steps.forEach(function (art) {
+          var id = art.getAttribute("data-step");
+          var cb = art.querySelector("input[type='checkbox']");
+          var isDone = !!state.done[id];
+          cb.checked = isDone;
+          art.classList.toggle("done", isDone);
+          if (isDone) {
+            doneCount += 1;
+            art.classList.remove("current");
+          } else if (!currentFound) {
+            art.classList.add("current");
+            currentFound = true;
+          } else {
+            art.classList.remove("current");
+          }
+        });
+
+        countEl.textContent = doneCount + " de " + total + " passos";
+        fillEl.style.width = Math.round((doneCount / total) * 100) + "%";
+        finishEl.classList.toggle("visible", doneCount === total);
+      }
+
+      function applyBranch(choice) {
+        state.branch = choice;
+        var btns = document.querySelectorAll("[data-branch]");
+        Array.prototype.forEach.call(btns, function (b) {
+          b.classList.toggle("selected", b.getAttribute("data-branch") === choice);
+        });
+        var cEl = document.getElementById("branch-claude");
+        var aEl = document.getElementById("branch-atalhos");
+        if (cEl) { cEl.hidden = choice !== "claude"; }
+        if (aEl) { aEl.hidden = choice !== "atalhos"; }
+        saveState(state);
+      }
+
+      steps.forEach(function (art) {
+        var id = art.getAttribute("data-step");
+        var cb = art.querySelector("input[type='checkbox']");
+        cb.addEventListener("change", function () {
+          if (cb.checked) { state.done[id] = true; }
+          else { delete state.done[id]; }
+          saveState(state);
+          render();
+        });
+      });
+
+      document.getElementById("btnNext").addEventListener("click", function () {
+        var next = document.querySelector(".step.current");
+        if (next) {
+          next.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          finishEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        state = { done: {}, branch: null };
+        saveState(state);
+        applyBranch(null);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-branch]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var choice = btn.getAttribute("data-branch");
+          applyBranch(choice);
+          if (choice === "atalhos") {
+            state.done["11"] = true;
+            saveState(state);
+            render();
+          }
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var texto = btn.getAttribute("data-copy");
+          var original = btn.textContent;
+          function ok() {
+            btn.textContent = "Copiado!";
+            setTimeout(function () { btn.textContent = original; }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(ok).catch(function () {
+              window.prompt("Copie o texto abaixo:", texto);
+            });
+          } else {
+            window.prompt("Copie o texto abaixo:", texto);
+          }
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        barEl.classList.toggle("stuck", window.scrollY > 110);
+      }, { passive: true });
+
+      if (state.branch) { applyBranch(state.branch); }
+      render();
+    })();
+  </script>
+</body>
+</html>
