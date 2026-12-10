@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guia de instalação do Ulpiano</title>
-  <meta name="description" content="Passo a passo interativo para instalar e configurar o Ulpiano no Windows, sem precisar de administrador.">
+  <meta name="description" content="Passo a passo interativo para instalar e configurar o Ulpiano no Windows e no macOS, sem precisar de administrador.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <style>
     :root {
@@ -64,6 +64,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    [data-os][hidden] {
+      display: none !important;
+    }
+
     .wrap {
       max-width: 680px;
       margin: 0 auto;
@@ -73,7 +77,7 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      padding: 28px 0 18px;
+      padding: 28px 0 16px;
     }
 
     .emblema {
@@ -101,6 +105,63 @@
       margin: 5px 0 0;
       color: var(--muted);
       font-size: 0.96rem;
+    }
+
+    /* Seletor de sistema operacional */
+    .os-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 4px 0 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .os-detected {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .os-detected strong {
+      color: var(--text);
+    }
+
+    .os-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--code-bg);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .os-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .os-tab:hover {
+      color: var(--text);
+    }
+
+    .os-tab.active {
+      background: var(--navy);
+      color: var(--navy-text);
+      border-color: var(--navy);
     }
 
     /* Barra de progresso fixa */
@@ -532,6 +593,10 @@
       font-size: 0.93rem;
     }
 
+    .help-card p + p {
+      margin-top: 7px;
+    }
+
     footer {
       margin-top: 38px;
       padding-top: 18px;
@@ -562,7 +627,7 @@
     }
 
     @media print {
-      .progress-bar, .tip-box, .btn { display: none !important; }
+      .progress-bar, .tip-box, .btn, .os-switcher { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
       .step, .help-card { break-inside: avoid; box-shadow: none; }
     }
@@ -578,6 +643,14 @@
       </div>
     </header>
 
+    <div class="os-switcher" role="region" aria-label="Sistema operacional">
+      <span class="os-detected" id="osDetected">Mostrando o passo a passo para <strong>Windows</strong>.</span>
+      <div class="os-tabs" role="tablist" aria-label="Escolher sistema operacional">
+        <button type="button" class="os-tab active" role="tab" aria-selected="true" data-select-os="win">Windows</button>
+        <button type="button" class="os-tab" role="tab" aria-selected="false" data-select-os="mac">macOS (Apple Silicon)</button>
+      </div>
+    </div>
+
     <div class="progress-bar" id="progressBar" role="region" aria-label="Progresso">
       <div class="progress-top">
         <span class="progress-count" id="progressCount">0 de 24 passos</span>
@@ -589,18 +662,23 @@
       <div class="track" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
     </div>
 
-    <div class="tip-box">
+    <div class="tip-box" data-os="win">
       <strong>Para usar em meia tela:</strong> com este guia aberto, tecle <kbd>Windows</kbd> + <kbd>←</kbd>. Ele ocupa a metade esquerda e o Windows oferece a outra metade para o instalador.
+    </div>
+
+    <div class="tip-box" data-os="mac" hidden>
+      <strong>Para usar lado a lado no Mac:</strong> passe o mouse sobre o botão verde no canto superior esquerdo desta janela e escolha <kbd>Ajustar à Esquerda da Tela</kbd> (ou menu <kbd>Janela › Mover e Redimensionar › Esquerda</kbd>). Assim o guia fica ao lado do Ulpiano.
     </div>
 
     <!-- ETAPA 1 -->
     <section aria-labelledby="etapa-1">
       <div class="kicker">Etapa 1</div>
       <h2 id="etapa-1">Antes de começar</h2>
-      <p class="lead">Confira se você tem tudo. Não precisa de administrador nem de instalar mais nada para o uso padrão.</p>
+      <p class="lead" data-os="win">Confira se você tem tudo. Não precisa de administrador nem de instalar mais nada para o uso padrão.</p>
+      <p class="lead" data-os="mac" hidden>Confira se você tem tudo. O aplicativo já traz tudo embutido — não precisa instalar Python nem usar comandos.</p>
 
       <div class="steps">
-        <article class="step" data-step="1">
+        <article class="step" data-step="1" data-os="win">
           <input type="checkbox" id="s1">
           <div class="step-body">
             <div class="step-head">
@@ -608,6 +686,17 @@
               <span class="badge-now">AGORA</span>
             </div>
             <p class="step-desc">No Windows 10, a versão 1809 ou mais nova. Qualquer computador dos últimos anos.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="m1" data-os="mac" hidden>
+          <input type="checkbox" id="sm1">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm1" class="step-label"><span class="step-title-text">Mac com chip Apple Silicon (M1, M2, M3 ou M4)</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Quase todos os Macs fabricados a partir de 2020. Para conferir, clique no menu da maçã () › <span class="ui">Sobre Este Mac</span> e veja a linha <span class="ui">Chip</span>. <em>(Macs Intel antigos ainda não têm instalador pronto.)</em></p>
           </div>
         </article>
 
@@ -642,7 +731,8 @@
               <span class="badge-opt">só para busca automática no PJe</span>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Necessário apenas se você quiser usar o botão <span class="ui">Buscar no PJe</span>. O Microsoft Edge <strong>não</strong> tem suporte oficial à extensão da Anthropic. Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os PDFs do PJe manualmente e os coloca na pasta de processos.</p>
+            <p class="step-desc" data-os="win">Necessário apenas se você quiser usar o botão <span class="ui">Buscar no PJe</span>. O Microsoft Edge <strong>não</strong> tem suporte oficial à extensão da Anthropic. Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os PDFs do PJe manualmente e os coloca na pasta de processos.</p>
+            <p class="step-desc" data-os="mac" hidden>Necessário apenas se você quiser usar o botão <span class="ui">Buscar no PJe</span>. Safari e Microsoft Edge <strong>não</strong> têm suporte oficial à extensão da Anthropic. Sem o Chrome, o Ulpiano funciona normalmente — você só baixa os PDFs do PJe manualmente e os coloca na pasta de processos.</p>
             <div class="inline-actions">
               <a class="btn btn-sm" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Baixar o Google Chrome</a>
               <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">Extensão Claude in Chrome</a>
@@ -662,14 +752,15 @@
       <h2 id="etapa-2">Baixar</h2>
 
       <div class="steps">
-        <article class="step" data-step="5">
+        <!-- Windows -->
+        <article class="step" data-step="5" data-os="win">
           <input type="checkbox" id="s5">
           <div class="step-body">
             <div class="step-head">
-              <label for="s5" class="step-label"><span class="step-title-text">Baixe o instalador</span></label>
+              <label for="s5" class="step-label"><span class="step-title-text">Baixe o instalador para Windows</span></label>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Clique em <span class="ui">Baixar agora</span> abaixo. O download do <code>Ulpiano-Setup.exe</code> (cerca de 105 MB) começa automaticamente.</p>
+            <p class="step-desc">Clique em <span class="ui">Baixar agora</span> abaixo. O download do <code>Ulpiano-Setup.exe</code> (cerca de 110 MB) começa automaticamente.</p>
             <div class="url-box">
               <span class="url-text" id="setupUrl">https://github.com/msbastos/Ulpiano-releases/releases/latest/download/Ulpiano-Setup.exe</span>
               <div class="inline-actions">
@@ -680,7 +771,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="6">
+        <article class="step" data-step="6" data-os="win">
           <input type="checkbox" id="s6">
           <div class="step-body">
             <div class="step-head">
@@ -690,17 +781,37 @@
             <p class="step-desc">Diante de “este arquivo não é baixado com frequência”, escolha <span class="ui">Manter</span>.</p>
           </div>
         </article>
+
+        <!-- macOS -->
+        <article class="step" data-step="m5" data-os="mac" hidden>
+          <input type="checkbox" id="sm5">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm5" class="step-label"><span class="step-title-text">Baixe o instalador para macOS (.dmg)</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Clique em <span class="ui">Baixar para Mac</span> abaixo. O arquivo <code id="macDmgName">Ulpiano-0.39.7-macOS-arm64.dmg</code> (<span id="macDmgSize">cerca de 181 MB</span>) vai para a pasta <code>Downloads</code>.</p>
+            <div class="url-box">
+              <span class="url-text" id="macDmgUrl">https://github.com/msbastos/Ulpiano-releases/releases/download/v0.39.7/Ulpiano-0.39.7-macOS-arm64.dmg</span>
+              <div class="inline-actions">
+                <a class="btn btn-primary btn-sm" id="macDmgLink" href="https://github.com/msbastos/Ulpiano-releases/releases/download/v0.39.7/Ulpiano-0.39.7-macOS-arm64.dmg">Baixar para Mac</a>
+                <button type="button" class="btn btn-sm" id="macDmgCopy" data-copy="https://github.com/msbastos/Ulpiano-releases/releases/download/v0.39.7/Ulpiano-0.39.7-macOS-arm64.dmg">Copiar link</button>
+                <a class="btn btn-sm" href="https://github.com/msbastos/Ulpiano-releases/releases/latest" target="_blank" rel="noopener noreferrer">Ver página da versão</a>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ETAPA 3 -->
-    <section aria-labelledby="etapa-3">
+    <!-- ETAPA 3 · WINDOWS -->
+    <section aria-labelledby="etapa-3-win" data-os="win">
       <div class="kicker">Etapa 3</div>
-      <h2 id="etapa-3">O instalador, tela por tela</h2>
+      <h2 id="etapa-3-win">O instalador, tela por tela</h2>
       <p class="lead">Dê um duplo clique no arquivo <code>Ulpiano-Setup.exe</code> baixado.</p>
 
       <div class="steps">
-        <article class="step" data-step="7">
+        <article class="step" data-step="7" data-os="win">
           <input type="checkbox" id="s7">
           <div class="step-body">
             <div class="step-head">
@@ -711,7 +822,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="8">
+        <article class="step" data-step="8" data-os="win">
           <input type="checkbox" id="s8">
           <div class="step-body">
             <div class="step-head">
@@ -722,7 +833,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="9">
+        <article class="step" data-step="9" data-os="win">
           <input type="checkbox" id="s9">
           <div class="step-body">
             <div class="step-head">
@@ -733,7 +844,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="10">
+        <article class="step" data-step="10" data-os="win">
           <input type="checkbox" id="s10">
           <div class="step-body">
             <div class="step-head">
@@ -744,7 +855,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="11">
+        <article class="step" data-step="11" data-os="win">
           <input type="checkbox" id="s11">
           <div class="step-body">
             <div class="step-head">
@@ -768,7 +879,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="12">
+        <article class="step" data-step="12" data-os="win">
           <input type="checkbox" id="s12">
           <div class="step-body">
             <div class="step-head">
@@ -779,7 +890,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="13">
+        <article class="step" data-step="13" data-os="win">
           <input type="checkbox" id="s13">
           <div class="step-body">
             <div class="step-head">
@@ -790,7 +901,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="14">
+        <article class="step" data-step="14" data-os="win">
           <input type="checkbox" id="s14">
           <div class="step-body">
             <div class="step-head">
@@ -801,7 +912,7 @@
           </div>
         </article>
 
-        <article class="step" data-step="15">
+        <article class="step" data-step="15" data-os="win">
           <input type="checkbox" id="s15">
           <div class="step-body">
             <div class="step-head">
@@ -814,11 +925,72 @@
       </div>
     </section>
 
+    <!-- ETAPA 3 · MACOS -->
+    <section aria-labelledby="etapa-3-mac" data-os="mac" hidden>
+      <div class="kicker">Etapa 3</div>
+      <h2 id="etapa-3-mac">Instalar no Mac</h2>
+      <p class="lead">É a instalação tradicional do macOS: abrir o <code>.dmg</code> e arrastar para <strong>Aplicativos</strong>.</p>
+
+      <div class="steps">
+        <article class="step" data-step="m7" data-os="mac" hidden>
+          <input type="checkbox" id="sm7">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm7" class="step-label"><span class="step-title-text">Abra o arquivo .dmg e arraste o Ulpiano para Aplicativos</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Dê um duplo clique no arquivo <code>.dmg</code> baixado na pasta <code>Downloads</code>. Na janela que abrir, arraste o ícone do <strong>Ulpiano</strong> para cima da pasta <strong>Aplicativos</strong> e aguarde a cópia terminar.</p>
+            <p class="step-desc">Depois, feche a janela e ejete o disco <em>Ulpiano</em> na barra lateral do Finder (ícone de ejetar).</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="m8" data-os="mac" hidden>
+          <input type="checkbox" id="sm8">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm8" class="step-label"><span class="step-title-text">Abra o Ulpiano na pasta Aplicativos</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Abra o Finder › <span class="ui">Aplicativos</span> e dê um duplo clique em <strong>Ulpiano</strong> (não abra direto de dentro do arquivo <code>.dmg</code>).</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="m9" data-os="mac" hidden>
+          <input type="checkbox" id="sm9">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm9" class="step-label"><span class="step-title-text">Libere o aviso de segurança do macOS (só na 1ª vez)</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Como o aplicativo ainda não tem assinatura paga da Apple, o macOS costuma avisar que <em>“não pôde verificar se o Ulpiano contém software malicioso”</em>. Isso é esperado — basta liberar uma única vez:</p>
+            <ol class="step-list">
+              <li>Clique em <span class="ui">OK</span> (ou <span class="ui">Concluído</span>) no aviso.</li>
+              <li>Abra <span class="ui">Ajustes do Sistema › Privacidade e Segurança</span>.</li>
+              <li>Role até a seção <strong>Segurança</strong> e clique em <span class="ui">Abrir Mesmo Assim</span> ao lado de <em>Ulpiano</em>.</li>
+              <li>Confirme com a senha do Mac ou Touch ID e clique em <span class="ui">Abrir</span>.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="step" data-step="m10" data-os="mac" hidden>
+          <input type="checkbox" id="sm10">
+          <div class="step-body">
+            <div class="step-head">
+              <label for="sm10" class="step-label"><span class="step-title-text">Permita o acesso às pastas quando o macOS perguntar</span></label>
+              <span class="badge-now">AGORA</span>
+            </div>
+            <p class="step-desc">Ao abrir ou escolher suas pastas de trabalho, o macOS pode perguntar se o Ulpiano pode acessar <em>Downloads</em> ou <em>Documentos</em>. Clique em <span class="ui">Permitir</span> para que ele possa ler os PDFs baixados do PJe.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ETAPA 4 -->
     <section aria-labelledby="etapa-4">
       <div class="kicker">Etapa 4</div>
       <h2 id="etapa-4">Primeiros passos no Ulpiano</h2>
-      <p class="lead">O Ulpiano abre numa <strong>janela própria</strong> no Windows (com o brasão na barra de tarefas e sem barra lateral do navegador; se o WebView2 não estiver disponível, abre em janela isolada do Edge). Leva uns 10 minutos, e cada passo fica guardado ao avançar: dá para parar e voltar depois pelo atalho ou pelo menu Iniciar.</p>
+      <p class="lead" data-os="win">O Ulpiano abre numa <strong>janela própria</strong> no Windows (com o brasão na barra de tarefas e sem barra lateral do navegador; se o WebView2 não estiver disponível, abre em janela isolada do Edge). Leva uns 10 minutos, e cada passo fica guardado ao avançar: dá para parar e voltar depois pelo atalho ou pelo menu Iniciar.</p>
+      <p class="lead" data-os="mac" hidden>O Ulpiano abre numa <strong>janela própria nativa</strong> no macOS (com o brasão no Dock e o menu <strong>Ulpiano</strong> na barra superior). Leva uns 10 minutos, e cada passo fica guardado ao avançar: dá para parar e voltar depois pela pasta Aplicativos.</p>
 
       <div class="steps">
         <article class="step" data-step="16">
@@ -839,7 +1011,8 @@
               <label for="s17" class="step-label"><span class="step-title-text">2 · Pastas</span></label>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Com os campos em branco, a tela sugere as pastas <code>Processos_Novos</code>, <code>Acervo</code> e <code>Claude</code>. <span class="ui">Usar estas pastas</span> cria e preenche; só o <span class="ui">Continuar</span> grava.</p>
+            <p class="step-desc" data-os="win">Com os campos em branco, a tela sugere as pastas <code>Processos_Novos</code>, <code>Acervo</code> e <code>Claude</code>. <span class="ui">Usar estas pastas</span> cria e preenche; só o <span class="ui">Continuar</span> grava.</p>
+            <p class="step-desc" data-os="mac" hidden>Com os campos em branco, a tela sugere pastas locais (fora do iCloud Drive) para <code>Processos_Novos</code>, <code>Acervo</code> e <code>Claude</code>. <span class="ui">Usar estas pastas</span> cria e preenche; só o <span class="ui">Continuar</span> grava. Evite pastas sincronizadas na nuvem para manter os autos apenas no seu Mac.</p>
           </div>
         </article>
 
@@ -850,7 +1023,8 @@
               <label for="s18" class="step-label"><span class="step-title-text">3 · Ciência</span></label>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Já foi dada no instalador: a tela mostra <span class="ui">Ciência registrada</span>. Clique em <span class="ui">Continuar</span>.</p>
+            <p class="step-desc" data-os="win">Já foi dada no instalador: a tela mostra <span class="ui">Ciência registrada</span>. Clique em <span class="ui">Continuar</span>.</p>
+            <p class="step-desc" data-os="mac" hidden>Leia com atenção o aviso de proteção dos dados: ele explica o que sai do computador (trechos pseudonimizados e, se usar a Mistral, as páginas digitalizadas) e o que a sua assinatura precisa garantir. Marque <span class="ui">Li e estou ciente</span> e clique em <span class="ui">Continuar</span>.</p>
           </div>
         </article>
 
@@ -862,7 +1036,8 @@
               <span class="badge-opt">opcional</span>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Em <code>console.mistral.ai</code>, menu <span class="ui">API Keys</span>, crie uma chave e copie-a. Cole no Ulpiano: ele testa a chave e a guarda no Gerenciador de Credenciais do Windows.</p>
+            <p class="step-desc" data-os="win">Em <code>console.mistral.ai</code>, menu <span class="ui">API Keys</span>, crie uma chave e copie-a. Cole no Ulpiano: ele testa a chave e a guarda no Gerenciador de Credenciais do Windows.</p>
+            <p class="step-desc" data-os="mac" hidden>Em <code>console.mistral.ai</code>, menu <span class="ui">API Keys</span>, crie uma chave e copie-a. Cole no Ulpiano: ele testa a chave e a guarda com segurança no <strong>Acesso às Chaves (Keychain)</strong> do macOS.</p>
             <p class="step-desc">A chave é opcional. Sem ela, as páginas digitalizadas (fotografias ou imagens escaneadas de textos) são lidas neste computador, mais devagar. Custo aproximado com a Mistral: US$ 4 por 1.000 páginas, só das digitalizadas. A mesma página nunca é cobrada duas vezes.</p>
           </div>
         </article>
@@ -874,7 +1049,8 @@
               <label for="s20" class="step-label"><span class="step-title-text">5 · Claude Code</span></label>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">Se não instalou o Claude Code antes, use o botão <span class="ui">Instalar o Claude Code</span> e entre com a sua assinatura quando ele pedir. Ele é o motor de linha de comando (diferente do aplicativo visual Claude) e é opcional — mas é por ele que o Ulpiano sabe a conta da sua assinatura e sugere o perfil do navegador no passo seguinte. Sem ele, o Ulpiano funciona: você copia o pedido e cola no aplicativo ou site do Claude.</p>
+            <p class="step-desc" data-os="win">Se não instalou o Claude Code antes, use o botão <span class="ui">Instalar o Claude Code</span> e entre com a sua assinatura quando ele pedir. Ele é o motor de linha de comando (diferente do aplicativo visual Claude) e é opcional — mas é por ele que o Ulpiano sabe a conta da sua assinatura e sugere o perfil do navegador no passo seguinte. Sem ele, o Ulpiano funciona: você copia o pedido e cola no aplicativo ou site do Claude.</p>
+            <p class="step-desc" data-os="mac" hidden>Se você ainda não tem o Claude Code no Mac, use o botão <span class="ui">Instalar o Claude Code</span> e entre com a sua assinatura paga quando ele pedir. Ele é o motor de linha de comando da Anthropic (diferente do aplicativo visual <strong>Claude</strong>, baixado à parte em <code>claude.ai/download</code>) e permite que o Ulpiano peça e receba minutas automaticamente. Sem ele, o Ulpiano funciona no modo manual: você copia o pedido e cola no aplicativo ou site do Claude.</p>
           </div>
         </article>
 
@@ -885,7 +1061,8 @@
               <label for="s21" class="step-label"><span class="step-title-text">5 · Claude: a conta e o perfil do navegador</span></label>
               <span class="badge-now">AGORA</span>
             </div>
-            <p class="step-desc">A tela mostra a conta da sua assinatura do Claude e já escolhe, em <span class="ui">Abrir no perfil do navegador</span>, o perfil do Chrome ou do Edge com essa conta. Se você usa um perfil do trabalho e outro pessoal, confira ou troque: a escolha fica lembrada.</p>
+            <p class="step-desc" data-os="win">A tela mostra a conta da sua assinatura do Claude e já escolhe, em <span class="ui">Abrir no perfil do navegador</span>, o perfil do Chrome ou do Edge com essa conta. Se você usa um perfil do trabalho e outro pessoal, confira ou troque: a escolha fica lembrada.</p>
+            <p class="step-desc" data-os="mac" hidden>A tela mostra a conta da sua assinatura do Claude e já escolhe, em <span class="ui">Abrir no perfil do navegador</span>, o perfil do Chrome (ou navegador compatível) com essa conta. Se você usa um perfil do trabalho e outro pessoal, confira ou troque: a escolha fica lembrada.</p>
           </div>
         </article>
 
@@ -898,7 +1075,8 @@
             </div>
             <p class="step-desc">Clique em <span class="ui">Abrir a página de Plugins do Claude</span>: a sua lista de skills já filtrada abre no navegador. Depois, para cada skill:</p>
             <ol class="step-list">
-              <li>No Ulpiano, clique em <span class="ui">Mostrar o arquivo</span>: o Explorador abre com o arquivo <code>.skill</code> já selecionado.</li>
+              <li data-os="win">No Ulpiano, clique em <span class="ui">Mostrar o arquivo</span>: o Explorador abre com o arquivo <code>.skill</code> já selecionado.</li>
+              <li data-os="mac" hidden>No Ulpiano, clique em <span class="ui">Mostrar o arquivo</span>: o Finder abre com o arquivo <code>.skill</code> já selecionado.</li>
               <li>Na página do Claude, clique no botão de adicionar e arraste o arquivo para a janela que abrir.</li>
               <li>Quando o Claude perguntar, confirme o envio com substituição: a versão antiga dá lugar à nova.</li>
               <li>No Ulpiano, escolha <span class="ui">Já enviei esta versão</span> naquela skill (a outra opção, ao lado, é <span class="ui">Não enviei esta versão</span>). Um aviso confirma a gravação, e o selo passa a <span class="ui">em dia</span>.</li>
@@ -932,7 +1110,8 @@
 
       <div class="finish" id="finishBanner" role="status">
         <h3>Tudo pronto!</h3>
-        <p>Você concluiu todos os passos da instalação. Daqui em diante, basta abrir o Ulpiano pelo atalho ou pelo menu Iniciar.</p>
+        <p data-os="win">Você concluiu todos os passos da instalação. Daqui em diante, basta abrir o Ulpiano pelo atalho ou pelo menu Iniciar.</p>
+        <p data-os="mac" hidden>Você concluiu todos os passos da instalação. Daqui em diante, basta abrir o Ulpiano pela pasta <strong>Aplicativos</strong> (ou arrastá-lo para o Dock para acesso rápido).</p>
       </div>
     </section>
 
@@ -942,9 +1121,15 @@
       <h2 id="se-precisar">Se algo der errado</h2>
 
       <div class="help-list">
-        <div class="help-card">
+        <div class="help-card" data-os="win">
           <h3>Apareceu “Ulpiano - nota para a TI.txt” na Área de Trabalho</h3>
           <p>A rede barrou o programa (regra de segurança, não defeito). Envie o arquivo à equipe de TI; ele diz exatamente o que liberar. Depois, abra o Ulpiano pelo atalho.</p>
+        </div>
+
+        <div class="help-card" data-os="mac" hidden>
+          <h3>O macOS disse que “não pôde verificar” o Ulpiano ou bloqueou a abertura</h3>
+          <p>Isso acontece na primeira abertura porque o aplicativo ainda não tem assinatura paga da Apple. Clique em <span class="ui">OK</span>, abra <span class="ui">Ajustes do Sistema › Privacidade e Segurança</span>, role até <strong>Segurança</strong> e clique em <span class="ui">Abrir Mesmo Assim</span> ao lado de <em>Ulpiano</em>.</p>
+          <p>Se o aplicativo não conseguir ler a pasta <em>Downloads</em> ou <em>Documentos</em> depois, confira em <span class="ui">Ajustes do Sistema › Privacidade e Segurança › Arquivos e Pastas</span> se o Ulpiano está liberado.</p>
         </div>
 
         <div class="help-card">
@@ -954,7 +1139,8 @@
 
         <div class="help-card">
           <h3>A busca automática no PJe avisa que o Google Chrome não está instalado</h3>
-          <p>A busca automática no PJe exige o <strong>Google Chrome</strong> com a extensão <strong>Claude in Chrome</strong> — o Microsoft Edge não tem suporte oficial à extensão. Você pode instalá-los pelos botões em <span class="ui">Configurações › PJe</span> (ou na Etapa 1 deste guia). Sem o Chrome, o Ulpiano continua funcionando normalmente: basta baixar os PDFs do PJe manualmente e colocá-los na pasta de entrada.</p>
+          <p data-os="win">A busca automática no PJe exige o <strong>Google Chrome</strong> com a extensão <strong>Claude in Chrome</strong> — o Microsoft Edge não tem suporte oficial à extensão. Você pode instalá-los pelos botões em <span class="ui">Configurações › PJe</span> (ou na Etapa 1 deste guia). Sem o Chrome, o Ulpiano continua funcionando normalmente: basta baixar os PDFs do PJe manualmente e colocá-los na pasta de entrada.</p>
+          <p data-os="mac" hidden>A busca automática no PJe exige o <strong>Google Chrome</strong> com a extensão <strong>Claude in Chrome</strong> — Safari e Microsoft Edge não têm suporte oficial à extensão. Você pode instalá-los pelos botões em <span class="ui">Configurações › PJe</span> (ou na Etapa 1 deste guia). Sem o Chrome, o Ulpiano continua funcionando normalmente: basta baixar os PDFs do PJe manualmente e colocá-los na pasta de entrada.</p>
         </div>
 
         <div class="help-card">
@@ -964,7 +1150,8 @@
 
         <div class="help-card">
           <h3>Saiu uma versão nova</h3>
-          <p>Uma faixa no alto do Ulpiano avisa e traz o link. Baixe o novo <code>Ulpiano-Setup.exe</code> e rode-o com o Ulpiano fechado (no menu do Ulpiano, <span class="ui">Fechar › Sair e encerrar o Ulpiano</span>; se ele ainda estiver aberto, o instalador avisa e espera). Se a versão nova mudar alguma skill que você já enviou, uma faixa no alto do Ulpiano mostra qual e traz o botão <span class="ui">Atualizar as skills</span>, que leva ao mesmo envio guiado do passo 5. Se o aviso de proteção dos dados mudar, o Ulpiano pede a ciência de novo ao abrir.</p>
+          <p data-os="win">Uma faixa no alto do Ulpiano avisa e traz o link. Baixe o novo <code>Ulpiano-Setup.exe</code> e rode-o com o Ulpiano fechado (no menu do Ulpiano, <span class="ui">Fechar › Sair e encerrar o Ulpiano</span>; se ele ainda estiver aberto, o instalador avisa e espera). Se a versão nova mudar alguma skill que você já enviou, uma faixa no alto do Ulpiano mostra qual e traz o botão <span class="ui">Atualizar as skills</span>, que leva ao mesmo envio guiado do passo 5. Se o aviso de proteção dos dados mudar, o Ulpiano pede a ciência de novo ao abrir.</p>
+          <p data-os="mac" hidden>Uma faixa no alto do Ulpiano avisa e traz o link. Primeiro, feche o Ulpiano pelo menu interno (<span class="ui">Fechar › Sair e encerrar o Ulpiano</span>). Depois, baixe o novo <code>.dmg</code>, abra a imagem e arraste o novo <strong>Ulpiano</strong> para <strong>Aplicativos</strong> escolhendo <span class="ui">Substituir</span>. Suas configurações, chaves no Keychain e Entendimentos são preservados. Se alguma skill ou o aviso de dados mudar, o próprio Ulpiano orienta na tela ao abrir.</p>
         </div>
       </div>
     </section>
@@ -975,8 +1162,8 @@
         <button type="button" class="btn btn-sm" data-copy="msbastos@trt4.jus.br">Copiar e-mail</button>
       </div>
       <div class="footer-row">
-        <span>Versões e instalador: <a href="https://github.com/msbastos/Ulpiano-releases" target="_blank" rel="noopener noreferrer">github.com/msbastos/Ulpiano-releases</a></span>
-        <span>Guia atualizado · Ulpiano 0.39.7+</span>
+        <span>Versões e instaladores: <a href="https://github.com/msbastos/Ulpiano-releases" target="_blank" rel="noopener noreferrer">github.com/msbastos/Ulpiano-releases</a></span>
+        <span id="guideVersion">Guia atualizado · Ulpiano 0.39.7+</span>
       </div>
     </footer>
   </div>
@@ -984,36 +1171,117 @@
   <script>
     (function () {
       "use strict";
-      var STORAGE_KEY = "ulpiano_guia_instalacao_v2";
-      var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
-      var total = steps.length;
+      var STORAGE_KEY = "ulpiano_guia_instalacao_v3";
+      var LEGACY_KEY = "ulpiano_guia_instalacao_v2";
+      var allSteps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+      var osBlocks = Array.prototype.slice.call(document.querySelectorAll("[data-os]"));
+      var osTabs = Array.prototype.slice.call(document.querySelectorAll("[data-select-os]"));
+      var osDetectedEl = document.getElementById("osDetected");
       var countEl = document.getElementById("progressCount");
       var fillEl = document.getElementById("progressFill");
       var finishEl = document.getElementById("finishBanner");
       var barEl = document.getElementById("progressBar");
 
+      function detectOS() {
+        var uad = navigator.userAgentData;
+        if (uad && typeof uad.platform === "string" && uad.platform) {
+          var p = uad.platform.toLowerCase();
+          if (p.indexOf("mac") !== -1) { return "mac"; }
+          if (p.indexOf("win") !== -1) { return "win"; }
+        }
+        var ua = navigator.userAgent || "";
+        var plat = navigator.platform || "";
+        if (/iPhone|iPad|iPod/i.test(ua)) { return "mac"; }
+        if (/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) { return "mac"; }
+        return "win";
+      }
+
+      function queryOS() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var raw = (params.get("so") || params.get("os") || "").toLowerCase();
+          if (raw === "mac" || raw === "macos") { return "mac"; }
+          if (raw === "win" || raw === "windows") { return "win"; }
+        } catch (e) { /* URLSearchParams indisponível */ }
+        return null;
+      }
+
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : { done: {}, branch: null };
-        } catch (e) {
-          return { done: {}, branch: null };
-        }
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") { return parsed; }
+          }
+          var legacyRaw = localStorage.getItem(LEGACY_KEY);
+          if (legacyRaw) {
+            var legacy = JSON.parse(legacyRaw);
+            if (legacy && typeof legacy === "object") {
+              return { done: legacy.done || {}, branch: legacy.branch || null, os: null };
+            }
+          }
+        } catch (e) { /* modo privado ou armazenamento indisponível */ }
+        return { done: {}, branch: null, os: null };
       }
 
-      function saveState(state) {
+      function saveState(s) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
         } catch (e) { /* modo privado ou armazenamento indisponível */ }
       }
 
+      var detectedOS = detectOS();
       var state = loadState();
-      if (!state || typeof state !== "object") { state = { done: {}, branch: null }; }
       if (!state.done || typeof state.done !== "object") { state.done = {}; }
 
+      var activeOS = queryOS() || (state.os === "mac" || state.os === "win" ? state.os : detectedOS);
+
+      function osLabel(code) {
+        return code === "mac" ? "macOS (Apple Silicon)" : "Windows";
+      }
+
+      function visibleSteps() {
+        return allSteps.filter(function (art) {
+          var os = art.getAttribute("data-os");
+          return !os || os === activeOS;
+        });
+      }
+
+      function applyOS(os, manual) {
+        activeOS = os === "mac" ? "mac" : "win";
+        if (manual) {
+          state.os = activeOS;
+          saveState(state);
+        }
+
+        osBlocks.forEach(function (el) {
+          el.hidden = el.getAttribute("data-os") !== activeOS;
+        });
+
+        osTabs.forEach(function (tab) {
+          var isSelected = tab.getAttribute("data-select-os") === activeOS;
+          tab.classList.toggle("active", isSelected);
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        });
+
+        if (activeOS === detectedOS && !state.os && !queryOS()) {
+          osDetectedEl.innerHTML = "Detectamos <strong>" + osLabel(activeOS) + "</strong> neste computador.";
+        } else {
+          osDetectedEl.innerHTML = "Mostrando instruções para <strong>" + osLabel(activeOS) + "</strong>.";
+        }
+
+        render();
+      }
+
       function render() {
+        var steps = visibleSteps();
+        var total = steps.length;
         var doneCount = 0;
         var currentFound = false;
+
+        allSteps.forEach(function (art) {
+          art.classList.remove("current");
+        });
 
         steps.forEach(function (art) {
           var id = art.getAttribute("data-step");
@@ -1023,18 +1291,15 @@
           art.classList.toggle("done", isDone);
           if (isDone) {
             doneCount += 1;
-            art.classList.remove("current");
           } else if (!currentFound) {
             art.classList.add("current");
             currentFound = true;
-          } else {
-            art.classList.remove("current");
           }
         });
 
         countEl.textContent = doneCount + " de " + total + " passos";
-        fillEl.style.width = Math.round((doneCount / total) * 100) + "%";
-        finishEl.classList.toggle("visible", doneCount === total);
+        fillEl.style.width = (total > 0 ? Math.round((doneCount / total) * 100) : 0) + "%";
+        finishEl.classList.toggle("visible", total > 0 && doneCount === total);
       }
 
       function applyBranch(choice) {
@@ -1050,7 +1315,13 @@
         saveState(state);
       }
 
-      steps.forEach(function (art) {
+      osTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          applyOS(tab.getAttribute("data-select-os"), true);
+        });
+      });
+
+      allSteps.forEach(function (art) {
         var id = art.getAttribute("data-step");
         var cb = art.querySelector("input[type='checkbox']");
         cb.addEventListener("change", function () {
@@ -1071,9 +1342,14 @@
       });
 
       document.getElementById("btnReset").addEventListener("click", function () {
-        state = { done: {}, branch: null };
+        visibleSteps().forEach(function (art) {
+          delete state.done[art.getAttribute("data-step")];
+        });
+        if (activeOS === "win") {
+          state.branch = null;
+          applyBranch(null);
+        }
         saveState(state);
-        applyBranch(null);
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -1112,8 +1388,44 @@
         barEl.classList.toggle("stuck", window.scrollY > 110);
       }, { passive: true });
 
+      // Atualiza automaticamente o link do .dmg macOS para a última release publicada (com fallback estático acima)
+      if (typeof fetch === "function") {
+        fetch("https://api.github.com/repos/msbastos/Ulpiano-releases/releases/latest", {
+          headers: { "Accept": "application/vnd.github+json" }
+        }).then(function (r) {
+          return r.ok ? r.json() : null;
+        }).then(function (rel) {
+          if (!rel || !Array.isArray(rel.assets)) { return; }
+          var dmg = null;
+          for (var i = 0; i < rel.assets.length; i += 1) {
+            var a = rel.assets[i];
+            if (a && typeof a.name === "string" && /-macOS-arm64\.dmg$/i.test(a.name)) {
+              dmg = a;
+              break;
+            }
+          }
+          if (!dmg || !dmg.browser_download_url) { return; }
+          var url = dmg.browser_download_url;
+          var nameEl = document.getElementById("macDmgName");
+          var sizeEl = document.getElementById("macDmgSize");
+          var urlEl = document.getElementById("macDmgUrl");
+          var linkEl = document.getElementById("macDmgLink");
+          var copyEl = document.getElementById("macDmgCopy");
+          if (nameEl) { nameEl.textContent = dmg.name; }
+          if (sizeEl && typeof dmg.size === "number" && dmg.size > 0) {
+            sizeEl.textContent = "cerca de " + Math.round(dmg.size / 1000000) + " MB";
+          }
+          if (urlEl) { urlEl.textContent = url; }
+          if (linkEl) { linkEl.setAttribute("href", url); }
+          if (copyEl) { copyEl.setAttribute("data-copy", url); }
+          var ver = typeof rel.tag_name === "string" ? rel.tag_name.replace(/^v/i, "") : "";
+          var verEl = document.getElementById("guideVersion");
+          if (ver && verEl) { verEl.textContent = "Guia atualizado · Ulpiano " + ver + "+"; }
+        }).catch(function () { /* mantém fallback estático */ });
+      }
+
       if (state.branch) { applyBranch(state.branch); }
-      render();
+      applyOS(activeOS, false);
     })();
   </script>
 </body>
